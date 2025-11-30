@@ -9,11 +9,11 @@ import dotenv from "dotenv";
 dotenv.config();
 
 // ----------------- Models -----------------
-import Teacher from "./models/Teacher.js";
-import Student from "./models/Student.js";
-import Attendance from "./models/Attendance.js";
-import Admin from "./models/Admin.js";
-import Parent from "./models/Parent.js";
+import Teacher from "./my-react-app/models/Teacher.js";
+import Student from "./my-react-app/models/Student.js";
+import Attendance from "./my-react-app/models/Attendance.js";
+import Admin from "./my-react-app/models/Admin.js";
+import Parent from "./my-react-app/models/Parent.js";
 
 console.log(process.env.MONGO_URI)
 
