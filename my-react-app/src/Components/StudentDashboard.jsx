@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function StudentDashboard() {
   const [student, setStudent] = useState(null);
   const [attendance, setAttendance] = useState([]);
@@ -30,7 +30,7 @@ export default function StudentDashboard() {
     const fetchDashboard = async () => {
       try {
         setLoading(true);
-        const res = await axios.get("http://localhost:7000/api/student/dashboard", {
+        const res = await axios.get(`${api_url}/student/dashboard`, {
           withCredentials: true,
         });
 
@@ -55,7 +55,7 @@ export default function StudentDashboard() {
     const updateStatus = async (status) => {
       try {
         await axios.post(
-          "http://localhost:7000/api/student/status",
+          `${api_url}/student/status`,
           { status },
           { withCredentials: true }
         );
@@ -164,7 +164,7 @@ export default function StudentDashboard() {
           
           <button
             onClick={() =>
-              (window.location.href = "http://localhost:7000/api/student/auth/google")
+              (window.location.href = `${api_url}/student/auth/google`)
             }
             className="bg-gradient-to from-red-500 to-pink-500 text-white px-5 py-2.5 rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-300"
           >

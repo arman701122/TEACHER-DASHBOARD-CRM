@@ -88,7 +88,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function ParentLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -101,7 +101,7 @@ export default function ParentLogin() {
     setLoading(true);
 
     try {
-      const res = await axios.post("http://localhost:7000/api/parent/login", {
+      const res = await axios.post(`${api_url}/parent/login`, {
         email,
         password,
       });

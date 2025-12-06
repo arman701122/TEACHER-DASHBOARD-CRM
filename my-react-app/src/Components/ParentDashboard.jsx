@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function ParentDashboard() {
   const [parent, setParent] = useState(null);
   const [attendance, setAttendance] = useState({});
@@ -31,12 +31,12 @@ export default function ParentDashboard() {
         let res;
 
         if (token) {
-          res = await axios.get("http://localhost:7000/api/parent/dashboard", {
+          res = await axios.get(`${api_url}/parent/dashboard`, {
             headers: { Authorization: `Bearer ${token}` },
             withCredentials: true,
           });
         } else if (linkedParentId) {
-          res = await axios.get(`http://localhost:7000/api/parent/${linkedParentId}`, {
+          res = await axios.get(`${api_url}/api/parent/${linkedParentId}`, {
             withCredentials: true,
           });
         } else {
@@ -53,7 +53,7 @@ export default function ParentDashboard() {
         const promises = (parentData.children || []).map(async (child) => {
           try {
             const attRes = await axios.get(
-              `http://localhost:7000/api/attendance/student/${child._id}`,
+              `${api_url}/attendance/student/${child._id}`,
               { withCredentials: true }
             );
             // raw list

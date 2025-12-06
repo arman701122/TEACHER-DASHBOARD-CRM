@@ -100,7 +100,7 @@
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function TeacherLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -117,7 +117,7 @@ export default function TeacherLogin() {
 
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:7000/api/teacher/login", {
+      const res = await fetch(`${api_url}/teacher/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include", // keep cookies like JWT

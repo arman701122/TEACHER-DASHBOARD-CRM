@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function ParentRegister() {
   const [form, setForm] = useState({
     name: "",
@@ -20,7 +20,7 @@ export default function ParentRegister() {
   useEffect(() => {
     const fetchStudents = async () => {
       try {
-        const res = await axios.get("http://localhost:7000/api/students");
+        const res = await axios.get(`${api_url}/students`);
         setStudents(res.data.students || []);
       } catch (err) {
         console.error("Error fetching students:", err);
@@ -49,7 +49,7 @@ export default function ParentRegister() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:7000/api/parent/register", form);
+      await axios.post(`${api_url}/parent/register`, form);
       alert("Parent registered successfully!");
       navigate("/parent");
     } catch (err) {

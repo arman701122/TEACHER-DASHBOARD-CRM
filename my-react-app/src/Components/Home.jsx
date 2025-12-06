@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 

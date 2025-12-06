@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function TeacherMonthlyView() {
   const [teacher, setTeacher] = useState(null);
   const [report, setReport] = useState([]);
@@ -12,7 +12,7 @@ export default function TeacherMonthlyView() {
       try {
         const teacherData = JSON.parse(localStorage.getItem("teacher"));
         setTeacher(teacherData);
-        const res = await axios.get("http://localhost:7000/api/teacher/monthly-report", {
+        const res = await axios.get(`${api_url}/teacher/monthly-report`, {
           params: { teacherId: teacherData._id, month, year },
           withCredentials: true,
         });

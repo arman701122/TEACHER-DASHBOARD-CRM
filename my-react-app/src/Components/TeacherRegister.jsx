@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function TeacherRegister() {
   const [formData, setFormData] = useState({
     name: "",
@@ -27,7 +27,7 @@ export default function TeacherRegister() {
 
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:7000/api/teacher/register", {
+      const res = await fetch(`${api_url}/teacher/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

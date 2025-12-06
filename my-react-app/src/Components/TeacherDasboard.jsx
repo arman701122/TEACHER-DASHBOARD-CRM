@@ -7,7 +7,7 @@ import {
   UserPlusIcon,
 } from "@heroicons/react/24/solid";
 import { useNavigate } from "react-router-dom";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function TeacherDashboard() {
   const [teacher, setTeacher] = useState(null);
   const [students, setStudents] = useState([]);
@@ -47,7 +47,7 @@ export default function TeacherDashboard() {
   useEffect(() => {
     const fetchTeacher = async () => {
       try {
-        const res = await axios.get("http://localhost:7000/api/teacher/me", {
+        const res = await axios.get(`${api_url}/teacher/me`, {
           withCredentials: true,
         });
         setTeacher(res.data.teacher);
@@ -70,7 +70,7 @@ export default function TeacherDashboard() {
     setLoading(true);
     try {
       const date = getLocalDateKey(selectedDate);
-      const res = await axios.get("http://localhost:7000/api/teacher/dashboard", {
+      const res = await axios.get(`${api_url}/teacher/dashboard`, {
         params: { teacherId, date },
         withCredentials: true,
       });
@@ -108,7 +108,7 @@ export default function TeacherDashboard() {
     setAdding(true);
     try {
       const res = await axios.post(
-        "http://localhost:7000/api/student/register",
+        `${api_url}/student/register`,
         { name, email, password, rollNo, className: c, teacherId: teacher._id },
         { withCredentials: true }
       );
@@ -129,7 +129,7 @@ export default function TeacherDashboard() {
   const handleDeleteStudent = async (id) => {
     if (!window.confirm("Are you sure to delete this student?")) return;
     try {
-      await axios.delete(`http://localhost:7000/api/student/${id}`, { withCredentials: true });
+      await axios.delete(`${api_url}/student/${id}`, { withCredentials: true });
       setStudents((prev) => prev.filter((s) => s._id !== id));
       showToast("success", "Student deleted");
     } catch (err) {
@@ -188,7 +188,7 @@ const handleMarkAttendance = async () => {
 
   try {
     const res = await axios.post(
-      "http://localhost:7000/api/attendance/mark",
+      `${api_url}/attendance/mark`,
       payload,
       { withCredentials: true }
     );
@@ -230,7 +230,7 @@ const handleMarkAttendance = async () => {
     else params.className = classNameToSend;
 
     const res = await axios.get(
-      "http://localhost:7000/api/attendance/monthly-calendar",
+      `${api_url}/attendance/monthly-calendar`,
       { params, withCredentials: true }
     );
     setMonthlyReport({ ...res.data, month, year });
@@ -251,7 +251,7 @@ const handleMarkAttendance = async () => {
   // ---------- Logout ----------
   const handleLogout = async () => {
     try {
-      await axios.post("http://localhost:7000/api/teacher/logout", {}, { withCredentials: true });
+      await axios.post(`${api_url}/teacher/logout`, {}, { withCredentials: true });
       localStorage.removeItem("teacher");
       navigate("/teacher");
     } catch (err) {

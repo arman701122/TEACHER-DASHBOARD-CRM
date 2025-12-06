@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function StudentLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -15,7 +15,7 @@ export default function StudentLogin() {
     setError("");
     try {
       await axios.post(
-        "http://localhost:7000/api/student/login",
+        `${api_url}/student/login`,
         { email, password },
         { withCredentials: true }
       );

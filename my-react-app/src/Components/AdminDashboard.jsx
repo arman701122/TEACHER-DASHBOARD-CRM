@@ -28,6 +28,8 @@ export default function AdminDashboard() {
     className: "",
   });
 
+const api_url=import.meta.env.VITE_API_URL
+
   // Formatters
   const toDateKey = (dateString) =>
     new Date(dateString).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
@@ -46,7 +48,7 @@ export default function AdminDashboard() {
       setLoading(true);
       try {
         const res = await axios.get(
-          `http://localhost:7000/api/admin/attendance?range=${range}`,
+          `${api_url}/admin/attendance?range=${range}`,
           { withCredentials: true }
         );
         const data = res.data.records || [];
@@ -66,7 +68,7 @@ export default function AdminDashboard() {
   // Fetch Teachers
   const fetchTeachers = async () => {
     try {
-      const res = await axios.get("http://localhost:7000/api/admin/teachers", {
+      const res = await axios.get(`${api_url}/admin/teachers`, {
         withCredentials: true,
       });
       setTeachers(res.data.teachers || []);
@@ -117,7 +119,7 @@ export default function AdminDashboard() {
   setAddingTeacher(true);
   try {
     await axios.post(
-      "http://localhost:7000/api/admin/add-teacher",
+      `${api_url}/admin/add-teacher`,
       { name, email, password, className, subject, period },
       { withCredentials: true }
     );
@@ -146,7 +148,7 @@ export default function AdminDashboard() {
   const handleDeleteTeacher = async (id) => {
     if (!window.confirm("Are you sure to delete this teacher?")) return;
     try {
-      await axios.delete(`http://localhost:7000/api/admin/teacher/${id}`, {
+      await axios.delete(`${api_url}/admin/teacher/${id}`, {
         withCredentials: true,
       });
       alert("Teacher deleted!");

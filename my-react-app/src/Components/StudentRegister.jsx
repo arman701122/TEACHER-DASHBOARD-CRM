@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function StudentRegister() {
   const [form, setForm] = useState({
     name: "",
@@ -20,7 +20,7 @@ export default function StudentRegister() {
     // 🔹 Fetch teacher list (for dropdown)
     const fetchTeachers = async () => {
       try {
-        const res = await axios.get("http://localhost:7000/api/teachers");
+        const res = await axios.get(`${api_url}/teachers`);
         setTeachers(res.data.teachers || []);
       } catch (err) {
         console.error("Error fetching teachers:", err);
@@ -37,7 +37,7 @@ export default function StudentRegister() {
     e.preventDefault();
     setError("");
     try {
-      await axios.post("http://localhost:7000/api/student/register", form);
+      await axios.post(`${api_url}/student/register`, form);
       navigate("/student-login");
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed");

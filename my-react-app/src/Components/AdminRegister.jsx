@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-
+const api_url=import.meta.env.VITE_API_URL
 export default function AdminRegister() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ export default function AdminRegister() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:7000/api/admin/register", form);
+      await axios.post(`${api_url}/admin/register`, form);
       alert("Registration successful!");
       navigate("/admin-login");
     } catch (err) {
