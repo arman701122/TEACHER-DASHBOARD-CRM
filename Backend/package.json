@@ -13,6 +13,11 @@
     "pdfkit": "^0.17.2",
     "socket.io": "^4.8.1"
   },
+  "scripts": {
+  "start": "node Server.js",
+  "dev": "nodemon Server.js"
+},
+
   "devDependencies": {
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.6",
